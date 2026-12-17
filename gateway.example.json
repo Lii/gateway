@@ -1,0 +1,29 @@
+{
+  "providers": {
+    "openai": { "kind": "openai", "baseUrl": "https://api.openai.com", "apiKey": "env:OPENAI_API_KEY", "timeoutMs": 20000 },
+    "anthropic": { "kind": "anthropic", "baseUrl": "https://api.anthropic.com", "apiKey": "env:ANTHROPIC_API_KEY", "timeoutMs": 20000 }
+  },
+  "keys": [
+    { "name": "web-app", "key": "replace-with-a-long-random-key-1", "requestsPerMinute": 120, "monthlyBudgetUsd": 200 },
+    { "name": "batch-jobs", "key": "replace-with-a-long-random-key-2", "requestsPerMinute": 30, "monthlyBudgetUsd": 50 }
+  ],
+  "adminKey": "replace-with-a-long-random-admin-key",
+  "routes": {
+    "fast": [
+      { "provider": "openai", "model": "gpt-4o-mini" },
+      { "provider": "anthropic", "model": "claude-haiku-4-5" }
+    ],
+    "smart": [
+      { "provider": "anthropic", "model": "claude-sonnet-4-5" },
+      { "provider": "openai", "model": "gpt-4o" }
+    ]
+  },
+  "prices": {
+    "gpt-4o-mini": { "input": 0.15, "output": 0.6 },
+    "gpt-4o": { "input": 2.5, "output": 10 },
+    "claude-haiku-4-5": { "input": 1, "output": 5 },
+    "claude-sonnet-4-5": { "input": 3, "output": 15 }
+  },
+  "cache": { "maxEntries": 1000, "ttlSeconds": 3600 },
+  "circuit": { "failures": 3, "cooldownSeconds": 30 }
+}
